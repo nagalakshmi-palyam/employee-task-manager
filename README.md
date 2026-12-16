@@ -26,6 +26,7 @@ employee-task-manager/
 │   ├── layout.tsx        # Root layout, Geist fonts, and page metadata
 │   └── page.tsx          # Main Client Component with state, filters, and summary cards
 ├── assets/
+│   ├── app-demo.mp4             # End-to-end application walkthrough video
 │   ├── Desktop_layout.png       # Desktop task list & summary layout
 │   ├── mobile_layout.png        # Responsive mobile layout
 │   ├── empty_tasks_message.png  # Empty state ("No tasks available")
@@ -65,6 +66,14 @@ employee-task-manager/
    ```
 
 3. Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+---
+
+## Demo Video
+
+- [Watch Application Walkthrough Video (`app-demo.mp4`)](./assets/app-demo.mp4)
+
+Covers empty state, inline input validation, adding tasks, toggling completion (with completed tasks moving below pending tasks), title and status filtering, Light/Dark theme switching, and task deletion.
 
 ---
 
