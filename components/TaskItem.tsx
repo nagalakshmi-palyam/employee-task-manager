@@ -72,15 +72,32 @@ export default function TaskItem({
                 <div className="sm:text-right">
                     <button
                         type="button"
+                        title="Delete task"
                         aria-label={`Delete ${task.title}`}
                         onClick={() => onDelete(task.id)}
-                        className={`rounded-md px-2.5 py-1 text-sm font-medium transition-colors ${
+                        className={`inline-flex items-center justify-center rounded-md p-1.5 transition-colors ${
                             isDark
                                 ? "text-red-400 hover:bg-red-950/60 hover:text-red-300"
                                 : "text-red-600 hover:bg-red-50 hover:text-red-700"
                         }`}
                     >
-                        Delete
+                        <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth={2}
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            className="h-4 w-4"
+                            aria-hidden="true"
+                        >
+                            <path d="M3 6h18" />
+                            <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
+                            <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
+                            <line x1="10" x2="10" y1="11" y2="17" />
+                            <line x1="14" x2="14" y1="11" y2="17" />
+                        </svg>
                     </button>
                 </div>
             </div>
