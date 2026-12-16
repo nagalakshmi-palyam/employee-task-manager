@@ -10,7 +10,7 @@ A frontend-only task manager built with **Next.js (App Router)**, **React**, **T
 
 - **Add Tasks with Validation:** Enter a task title and submit via **+ Add Task** or the `Enter` key. Empty and whitespace-only inputs are rejected with an inline error (`Please enter a task!`).
 - **Live Summary Counts:** Displays derived **Total Tasks**, **Completed**, and **Pending** counts in real time.
-- **Toggle Completion:** Check or click any task row to toggle between **Pending** and **Completed** (with strike-through text and status pill updates).
+- **Toggle Completion:** Check or click any task row to toggle between **Pending** and **Completed** (with strike-through text and status pill updates). Pending tasks stay at the top while completed tasks automatically move below.
 - **Delete Tasks:** Remove individual tasks with an accessible trash-icon button, including cleanly resetting back to `"No tasks available"` when the last task is deleted.
 - **Title & Status Filtering:** Search tasks by title (with a clear button) and filter by **All**, **Pending**, or **Completed**, showing `"No tasks match your filters"` with a **Clear filters** reset when no items match.
 - **Light & Dark Themes:** Toggle between the document-inspired navy/ice-blue light theme and a high-contrast dark theme.
@@ -25,6 +25,11 @@ employee-task-manager/
 │   ├── globals.css       # Tailwind CSS setup and base styles
 │   ├── layout.tsx        # Root layout, Geist fonts, and page metadata
 │   └── page.tsx          # Main Client Component with state, filters, and summary cards
+├── assets/
+│   ├── Desktop_layout.png       # Desktop task list & summary layout
+│   ├── mobile_layout.png        # Responsive mobile layout
+│   ├── empty_tasks_message.png  # Empty state ("No tasks available")
+│   └── valid_input_message.png  # Inline validation alert for empty input
 ├── components/
 │   └── TaskItem.tsx      # Reusable task row component with typed props
 ├── types/
@@ -60,6 +65,22 @@ employee-task-manager/
    ```
 
 3. Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+---
+
+## Screenshots
+
+### Desktop Layout
+![Employee Task Manager Desktop Layout](./assets/Desktop_layout.png)
+
+### Mobile Layout
+![Employee Task Manager Mobile Layout](./assets/mobile_layout.png)
+
+### Empty State
+![Employee Task Manager Empty State](./assets/empty_tasks_message.png)
+
+### Input Validation
+![Employee Task Manager Input Validation](./assets/valid_input_message.png)
 
 ---
 
