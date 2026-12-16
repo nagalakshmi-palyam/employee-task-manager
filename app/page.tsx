@@ -43,6 +43,11 @@ export default function Home() {
     return matchesTitle && matchesStatus;
   });
 
+  // Keep pending tasks at the top and completed tasks below
+  const sortedTasks = [...filteredTasks].sort(
+    (a, b) => Number(a.completed) - Number(b.completed)
+  );
+
 
   // Add a new task
   const handleAddTask = (e: React.FormEvent<HTMLFormElement>) => {
@@ -400,7 +405,7 @@ export default function Home() {
             </div>
           ) : (
             <div>
-              {filteredTasks.map((task) => (
+              {sortedTasks.map((task) => (
                 <TaskItem
                   key={task.id}
                   task={task}
