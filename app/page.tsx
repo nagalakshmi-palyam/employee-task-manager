@@ -5,6 +5,14 @@ import { useState } from "react";
 import type { Task } from "../types/task";
 import TaskItem from "../components/TaskItem";
 
+type TaskStatusFilter = "all" | "pending" | "completed";
+
+const STATUS_FILTERS: { label: string; value: TaskStatusFilter }[] = [
+  { label: "All", value: "all" },
+  { label: "Pending", value: "pending" },
+  { label: "Completed", value: "completed" },
+];
+
 export default function Home() {
 
   // Store all tasks
@@ -12,6 +20,8 @@ export default function Home() {
   const [taskInput, setTaskInput] = useState("");
   const [error, setError] = useState("");
   const [isDark, setIsDark] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [statusFilter, setStatusFilter] = useState<TaskStatusFilter>("all");
 
   // Calculate task counts
   const totalTasks = tasks.length;
@@ -21,6 +31,17 @@ export default function Home() {
   ).length;
 
   const pendingTasks = totalTasks - completedTasks;
+
+  // Filter tasks by title and status
+  const normalizedQuery = searchQuery.trim().toLowerCase();
+
+  const filteredTasks = tasks.filter((task) => {
+    const matchesTitle = task.title.toLowerCase().includes(normalizedQuery);
+    const matchesStatus =
+      statusFilter === "all" ||
+      (statusFilter === "completed" ? task.completed : !task.completed);
+    return matchesTitle && matchesStatus;
+  });
 
 
   // Add a new task
@@ -230,6 +251,103 @@ export default function Home() {
         </form>
 
 
+        {/* Filter Section */}
+        <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <div className="relative w-full sm:flex-1">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={2}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+              className={`pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 ${
+                isDark ? "text-slate-400" : "text-slate-400"
+              }`}
+            >
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+
+            <input
+              type="text"
+              aria-label="Filter tasks by title"
+              placeholder="Search tasks..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className={`w-full rounded-xl border py-2.5 pl-10 pr-9 text-sm shadow-sm outline-none transition focus:ring-2 ${
+                isDark
+                  ? "border-slate-700 bg-slate-900 text-slate-100 placeholder:text-slate-500 focus:border-blue-500 focus:ring-blue-500/20"
+                  : "border-[#c8daec] bg-white text-slate-800 placeholder:text-slate-400 focus:border-[#0f2d52] focus:ring-[#0f2d52]/15"
+              }`}
+            />
+
+            {searchQuery && (
+              <button
+                type="button"
+                aria-label="Clear search"
+                onClick={() => setSearchQuery("")}
+                className={`absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md p-1 transition-colors ${
+                  isDark
+                    ? "text-slate-400 hover:bg-slate-800 hover:text-slate-200"
+                    : "text-slate-400 hover:bg-slate-100 hover:text-slate-600"
+                }`}
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth={2}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="h-3.5 w-3.5"
+                  aria-hidden="true"
+                >
+                  <path d="M18 6 6 18" />
+                  <path d="m6 6 12 12" />
+                </svg>
+              </button>
+            )}
+          </div>
+
+          <div
+            role="group"
+            aria-label="Filter tasks by status"
+            className={`inline-flex shrink-0 self-start rounded-xl border p-1 shadow-sm sm:self-auto ${
+              isDark
+                ? "border-slate-800 bg-slate-900"
+                : "border-[#c8daec] bg-white"
+            }`}
+          >
+            {STATUS_FILTERS.map((filter) => {
+              const isActive = statusFilter === filter.value;
+              return (
+                <button
+                  key={filter.value}
+                  type="button"
+                  aria-pressed={isActive}
+                  onClick={() => setStatusFilter(filter.value)}
+                  className={`rounded-lg px-3 py-1.5 text-sm font-medium transition ${
+                    isActive
+                      ? isDark
+                        ? "bg-blue-600 text-white"
+                        : "bg-[#0f2d52] text-white"
+                      : isDark
+                        ? "text-slate-300 hover:bg-slate-800"
+                        : "text-slate-600 hover:bg-[#eef4fa]"
+                  }`}
+                >
+                  {filter.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+
         {/* Task List */}
         <div
           className={`overflow-hidden rounded-xl border shadow-sm transition-colors ${
@@ -260,9 +378,29 @@ export default function Home() {
             >
               No tasks available
             </p>
+          ) : filteredTasks.length === 0 ? (
+            <div className="p-10 text-center">
+              <p className={isDark ? "text-slate-400" : "text-slate-500"}>
+                No tasks match your filters
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setSearchQuery("");
+                  setStatusFilter("all");
+                }}
+                className={`mt-3 rounded-lg px-3 py-1.5 text-sm font-medium transition ${
+                  isDark
+                    ? "bg-slate-800 text-slate-200 hover:bg-slate-700"
+                    : "bg-[#e8f0f8] text-[#0f2d52] hover:bg-[#dce8f5]"
+                }`}
+              >
+                Clear filters
+              </button>
+            </div>
           ) : (
             <div>
-              {tasks.map((task) => (
+              {filteredTasks.map((task) => (
                 <TaskItem
                   key={task.id}
                   task={task}
